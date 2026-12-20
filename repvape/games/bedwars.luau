@@ -5051,12 +5051,13 @@ dt.Connected then dt:Disconnect()end end b.clear(b8)b.clear(ca.Times)b.clear(ca.
 Attacking=false cl=0 for ds,dt in b5 do dt.Adornee=nil dt.Size=k.zero b7[dt]=nil end for ds,dt in b6 do dt.Parent=nil b7[dt]=false end if dq and dp and dp.Parent then M.TweenService:Create(dp,t.new(bZ
 .Enabled and 0.001 or 0.3,q.EasingStyle.Exponential),{C0=dq}):Play()end if M.UserInputService.TouchEnabled then B(function()bc.PlayerGui.MobileUI['2'].Visible=true end)end end end,Tooltip=
 'Attack players around you\nwithout aiming at them.'}bb:Clean(function()for dr,ds in b5 do ds:Destroy()end for dr,ds in b6 do ds:Destroy()end for dr,ds in b8 do ds:Disconnect()end end)bi=bh:
-CreateTargets{Players=true,NPCs=true}bk=bh:CreateSlider{Name='Swing range',Min=1,Max=40,Default=40,Suffix=function(dr)return dr==1 and'stud'or'studs'end}bl=bh:CreateSlider{Name='Attack range',Min=1,
-Max=19,Default=19,Decimal=10,Suffix=function(dr)return dr==1 and'stud'or'studs'end,Tooltip=
+CreateTargets{Players=true,NPCs=true}bk=bh:CreateSlider{Name='Swing range',Min=1,Max=60,Default=35,Tooltip='How far each swing searches for a target; the range preset moves it together with Attack range',Suffix=function(dr)return dr==1 and'stud'or'studs'end}bl=bh:CreateSlider{Name='Attack range',Min=1,
+Max=60,Default=35,Decimal=10,Suffix=function(dr)return dr==1 and'stud'or'studs'end,Tooltip=
 [[Maximum distance to attack a target, including targets above or below you
 Measured where the server sees both of you, so a target running at you has less reach than one running away]]}bh:
 CreateButton{Name='Sync to legit ranges',Function=function()local dr=aY.Storage.Tools.Sword local ds=dr and dr.tool and aY.Instances.Items[dr.tool.Name]local dt=ds and ds.sword and ds.sword.
-attackRange or aY.Storage.SwordDistance bk:SetValue(dt)bl:SetValue(dt)end,Tooltip=[[Drops every range down to what the sword in your toolset actually reaches]]}bm=bh:CreateSlider{Name='Max angle',Min=
+attackRange or aY.Storage.SwordDistance bk:SetValue(dt)bl:SetValue(dt)end,Tooltip=[[Drops every range down to what the sword in your toolset actually reaches]]}local rkSync=false local rkPreset=bh:CreateDropdown{Name='Range preset',List={'Legit','Semi','Blatant','Insane','Custom'},Default='Insane',Function=function(rk)if rkSync then return end rkSync=true if rk~='Custom'then local rkR=({Legit=4,Semi=10,Blatant=22,Insane=35})[rk]or 35 bk:SetValue(rkR)bl:SetValue(rkR)end rkSync=false end,Tooltip=[[Legit 4 | Semi 10 | Blatant 22 | Insane 35 | Custom up to 60
+Moves Swing range and Attack range together]]}bh.ExtraText=function()return`{rkPreset.Value} {bl.Value}`end bm=bh:CreateSlider{Name='Max angle',Min=
 1,Max=360,Default=360}bn=bh:CreateTwoSlider{Name='Air hit chance',Min=0,Max=100,DefaultMin=100,DefaultMax=100,Tooltip=
 [[Chance to land a hit while the target is off the ground, rolled fresh between the two values on every swing]]}bo=bh:CreateTwoSlider{Name='Swing time',Min=0.11,Max=2,DefaultMin=0.11,DefaultMax=0.11,
 Decimal=100,Tooltip=[[Seconds between swing animations, rolled fresh between the two values on every swing]]}bp=bh:CreateSlider{Name='Attack speed',Min=0,Max=1,Default=0,Decimal=100,Suffix=function(dr
@@ -5406,12 +5407,13 @@ and bv.sword and bv.sword.attackRange or aY.Storage.SwordDistance if(bt.Position
 ==q.Material.Air)or a.abs(bt.AssemblyLinearVelocity.Y)>0.01 if by and bk:NextNumber(0,100)>bf:GetRandomValue()then return(bm)(bp,nil,...)end end end return(bm)(bp,br,...)end aY.Controllers.
 SwordController.attackEntity=bn else if bl then aY.Controllers.BlockSelector.getMouseInfo=bl bl=nil end if bm and aY.Controllers.SwordController.attackEntity==bn then aY.Controllers.SwordController.
 attackEntity=bm bm,bn=nil,nil end end end,Tooltip='Allows you to attack, break and place further'}bd=bc:CreateToggle{Name='Sword Reach',Default=true,Function=function(bo)for bp,br in{be,bf}do if br
-and br.Object then br.Object.Visible=bo end end Update()end}be=bc:CreateSlider{Name='Attack Range',Min=1,Max=18,Default=18,Decimal=10,Darker=true,Function=Update,Suffix=function(bo)return bo==1 and
-'stud'or'studs'end}bf=bc:CreateTwoSlider{Name='Air reach hit chance',Min=0,Max=100,DefaultMin=100,DefaultMax=100,Darker=true,Tooltip=
+and br.Object then br.Object.Visible=bo end end Update()end}be=bc:CreateSlider{Name='Attack Range',Min=1,Max=60,Default=35,Decimal=10,Darker=true,Function=Update,Suffix=function(bo)return bo==1 and
+'stud'or'studs'end}local rcSync=false local rcPreset=bc:CreateDropdown{Name='Range preset',List={'Legit','Semi','Blatant','Insane','Custom'},Default='Insane',Function=function(rc)if rcSync then return end rcSync=true if rc~='Custom'then be:SetValue(({Legit=4,Semi=10,Blatant=22,Insane=35})[rc]or 35)end rcSync=false end,Tooltip=[[Legit 4 | Semi 10 | Blatant 22 | Insane 35 | Custom up to 60
+Sets Attack Range; pick Custom and drag the slider for any value up to 60]]}bc.ExtraText=function()return`{rcPreset.Value} {be.Value}`end bf=bc:CreateTwoSlider{Name='Air reach hit chance',Min=0,Max=100,DefaultMin=100,DefaultMax=100,Darker=true,Tooltip=
 [[Chance for a hit past normal reach to land while the target is off the ground, rolled fresh between the two values on every swing]]}bg=bc:CreateToggle{Name='Break Reach',Default=true,Function=
 function(bo)if bh and bh.Object then bh.Object.Visible=bo end end}bh=bc:CreateSlider{Name='Break Range',Min=1,Max=30,Default=18,Decimal=10,Darker=true,Suffix=function(bo)return bo==1 and'stud'or
 'studs'end}bi=bc:CreateToggle{Name='Placement Reach',Default=true,Function=function(bo)if bj and bj.Object then bj.Object.Visible=bo end end}bj=bc:CreateSlider{Name='Place Range',Min=1,Max=60,Default=
-24,Darker=true,Suffix=function(bo)return bo==1 and'stud'or'studs'end}bc:CreateButton{Name='Sync to legit range',Function=function()be:SetValue(12.4)bh:SetValue(18)bj:SetValue(24)end,Tooltip=
+24,Darker=true,Suffix=function(bo)return bo==1 and'stud'or'studs'end}bc:CreateButton{Name='Sync to legit range',Function=function()rcPreset:SetValue('Custom')be:SetValue(12.4)bh:SetValue(18)bj:SetValue(24)end,Tooltip=
 'Puts every range back to what the game allows normally'}end)(),['Combat/SilentAim']=(function()local bb=ar.Rep local bc=P local bd local be,bf,bg,bh,bi,bj,bk,bl local bm,bn,bo,bp,br local bs,bt,bu,bv
 ,bw,bx local by=y(i.getupvalue)~='function'local bz,bA local bB=false local bC=hookmetamethod~=nil and getnamecallmethod~=nil and checkcaller~=nil local bD={}local function Settings()return{Targets=be
 ,Center=true,Sort=bf.Value,TargetPart=bg.Value,FOV=bh.Value,Range=bm.Value,Horizontal=bp.Value,Vertical=br.Value,UseKit=bs.Enabled,OtherProjectiles=bt.Enabled,Potions=bu.Enabled,Blacklist=bv.
