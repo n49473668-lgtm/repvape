@@ -36,7 +36,7 @@ end
 
 local HttpService: HttpService = cloneref(game:GetService("HttpService"))
 
-local REPO = "EyesOnAK/repvape"
+local REPO = "n49473668-lgtm/repvape"
 local BRANCH = "main"
 
 local function EnsureFolders(FilePath: string): ()

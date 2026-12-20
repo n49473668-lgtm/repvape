@@ -1,0 +1,23 @@
+# Changelog
+
+## 0.3.0 (overhaul, slices 1-2)
+
+- `init.lua`: every executor call (`readfile`, `writefile`, `isfile`, `isfolder`, `makefolder`, `listfiles`, `HttpGet`, `JSONDecode`) goes through a guarded wrapper; each downloaded file and `commit.txt` is verified by reading it back; `commit.txt` is compared against the content read from disk; missing `main.lua` logs one warning and stops.
+- `main.lua`: repo coordinate moved to `n49473668-lgtm/repvape`; queued teleport source uses the same coordinate; missing `games/bedwars.luau` logs one warning and stops. BedWars gate and `shared.RepTeleportQueued` guard unchanged.
+- `dropdown/sync.json`: `__version` 2 -> 3.
+- `games/bedwars.luau`, `am`: real v2 -> v3 migration of `__ported` (see `MIGRATION.md`); `Run` always stamps `__version`.
+- `games/bedwars.luau`, `al.Put`: write main -> read back -> restore previous on failure -> refresh `.bak` from the verified write.
+- `games/bedwars.luau`, Killaura: `Range preset` dropdown (Legit 4, Semi 10, Blatant 22, Insane 35, Custom up to 60, default Insane) drives `Swing range` and `Attack range`; both ceilings 60, defaults 35; tooltips added; module row shows `Preset Value`.
+- `games/bedwars.luau`, Reach: `Range preset` dropdown drives `Attack Range`; ceiling 60, default 35; `Sync to legit range` switches the preset to Custom; module row shows `Preset Value`.
+- `README.md`, `MIGRATION.md`, `CHANGELOG.md`, `TESTPLAN.md`.
+
+## 0.2.0
+
+- Imported `EyesOnAK/repvape` main as the base (commit `f128097`).
+
+## Not yet in this tree
+
+- UI token layer, themes, motion, control states, window snapping/docking, search upgrades.
+- Per-module `pcall` isolation, self-test button, debug HUD counters (swings/sec, hits, misses).
+- Remaining module passes (Combat, Blatant, Render, Utility, World, Inventory, Kits, Legit).
+- Connection-count report.

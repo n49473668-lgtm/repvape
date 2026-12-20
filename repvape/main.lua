@@ -1,6 +1,6 @@
 local Directory: string = shared.repdev and "repdev" or "repvape"
 local Queue: ((string) -> ())? = queue_on_teleport or queueonteleport or (syn and syn.queue_on_teleport)
-local REPO = "EyesOnAK/repvape"
+local REPO = "n49473668-lgtm/repvape"
 local BRANCH = "main"
 
 if game.GameId ~= 2619619496 then
