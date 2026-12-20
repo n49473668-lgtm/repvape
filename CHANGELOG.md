@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.3 (anti detection: hidden GUI)
+
+- GUI root and touch root are no longer parented straight into `PlayerGui`. `SafeGuiParent` picks the first available route: `gethui()` hidden container (wrapped in a random-named Folder), else `syn.protect_gui` / `protectgui` / `protect_gui` with the ScreenGui protected before it goes to `PlayerGui`, else plain `PlayerGui`.
+- `gui.json` and window layout are unchanged; the ScreenGui name is still a random GUID.
+
 ## 0.3.2 (themes + self test)
 
 - Theme dropdown: added `Midnight` (AMOLED black) and `Crimson` (red accent) presets next to Dark, Light, Pink, Blue. They use the existing token table only.

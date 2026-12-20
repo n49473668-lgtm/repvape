@@ -27,3 +27,10 @@ State: only syntax was checked on this machine (`luau-compile --null` on `init.l
 ## Still to be built and tested
 
 UI tokens/themes/motion, control states, layout snapping, module error isolation, self-test button, per-module changes.
+
+## Anti-detection
+
+1. Inject in an executor with `gethui`: open PlayerGui in a game script (or a DEX/Instance dump) and confirm the repvape ScreenGui is not a child of PlayerGui; `workspace`/CoreGui route shows it under a random Folder.
+2. Inject without `gethui` but with `protectgui`: game scripts scanning `PlayerGui:GetChildren()` for ScreenGui should fail to list the GUI.
+3. Inject in a bare executor: GUI still opens under PlayerGui and all controls work.
+4. Confirm the GUI still receives mouse and keyboard input after moving to the hidden container.
