@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.4 (loader file)
+
+- Added `loader.lua` at the repo root with the one-line `loadstring` loader and the `shared.repdev` variant.
+- Theme table checked in plain Luau with stubs: 6 themes, all 9 tokens present for `Midnight` and `Crimson`.
+
 ## 0.3.3 (anti detection: hidden GUI)
 
 - GUI root and touch root are no longer parented straight into `PlayerGui`. `SafeGuiParent` picks the first available route: `gethui()` hidden container (wrapped in a random-named Folder), else `syn.protect_gui` / `protectgui` / `protect_gui` with the ScreenGui protected before it goes to `PlayerGui`, else plain `PlayerGui`.

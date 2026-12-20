@@ -1,7 +1,7 @@
 # repvape (overhaul fork)
 
 Fork of `EyesOnAK/repvape`. Same folder layout, same injection chain, same config format.
-Script root: `repvape/`. Loader line:
+Script root: `repvape/`. `loader.lua` at the repo root holds the same line. Loader line:
 
 ```lua
 loadstring(game:HttpGet("https://raw.githubusercontent.com/n49473668-lgtm/repvape/main/repvape/init.lua", true))()
