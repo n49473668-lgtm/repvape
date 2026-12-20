@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.2 (themes + self test)
+
+- Theme dropdown: added `Midnight` (AMOLED black) and `Crimson` (red accent) presets next to Dark, Light, Pink, Blue. They use the existing token table only.
+- Settings: added `Run self test` button. It checks `gui.json` read, `sync.json` read, profile pointer, game services (`Controllers`, `Instances`, `Storage`) and counts enabled modules, then shows one notification.
+
 ## 0.3.1 (max range)
 
 - Killaura: `Swing range` and `Attack range` default 60 (max 60), `Range preset` defaults to `Custom`, multi-target cap raised from 1 to 8 so one pass can swing at up to 8 valid targets.
