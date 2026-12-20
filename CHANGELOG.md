@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.8 (Rust VM obfuscator + server)
+
+- Added the Rust workspace built from `obfuscator/VM_PROMPT.md`: `vm-core/` (Luau lexer/parser, bytecode compiler, protector, AEAD/HKDF/HMAC crypto, two-stage wrapper, Luau VM runtime generator), `obfuscator/` crate `vm-obf` (CLI `vm-obfuscate`), `server/` crate `repvape-server` (axum + tokio + SQLite; `/build`, `/pack`, `/chunk/<token>/<n>`, `/keys`, `/health`; Argon2id key hashes, HMAC HWID, 60 s tokens, rate limit).
+- Added `vm-loader.lua` for the server pack flow and `tests/check_vm_obfuscator.sh`; `loader.lua` is back to the repvape one-line loader (Gemini had overwritten it).
+- Checks passed: `cargo test --workspace`, release build, sample output equal for seeds 1-5, plaintext string grep = 0, tamper error, 1.5 MB selftest (len 1557483, hash 1556799048, 0.26 s), local server curl flow (403 wrong key/HWID, 403 expired token, 429 rate limit, AEAD chunk tamper fails), old `obfuscate.py` check, `feature_checks.py` 42/42. Not tested in Roblox.
+
 ## 0.4.7 (obfuscator kit folder + online VM prompt)
 
 - Moved the obfuscator kit into `obfuscator/` next to the dist build: `obfuscate.py`, `VM_PROMPT.md`, `README.md`; tests and docs updated to the new path.

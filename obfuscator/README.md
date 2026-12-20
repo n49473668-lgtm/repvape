@@ -11,6 +11,19 @@ Files in this folder:
   ```
 - `VM_PROMPT.md` - prompt for a coding AI to build a Luraph-style VM obfuscator.
   It is allowed to use a server/cloud part, not only offline steps.
+
+Rust VM kit (built from `VM_PROMPT.md`):
+
+- `../vm-core/` - library: Luau lexer/parser, bytecode compiler, protector,
+  AEAD crypto, wrapper, runtime generator. No `unsafe`, no I/O.
+- `obfuscator/` crate `vm-obf` - CLI `vm-obfuscate INPUT OUTPUT [--seed N]
+  [--stages 2] [--selftest]` (`cargo build --release -p vm-obf`).
+- `../server/` crate `repvape-server` - axum + SQLite build/serve service
+  (see `../server/README.md`).
+- `../vm-loader.lua` - small client loader for the server pack flow.
+- `../tests/check_vm_obfuscator.sh` - full offline check: `cargo test`, cargo
+  build, seeds 1-5, 1.5 MB selftest, local server flow with curl, AEAD tamper,
+  token expiry, rate limit.
 - `../dist/` - current obfuscated build (`dist/repvape/games/bedwars.luau`,
   `dist/repvape/init.lua`, `dist/repvape/main.lua`, `dist/loader.lua`).
 - `../tests/check_obfuscator.sh` - offline checks. Run with:

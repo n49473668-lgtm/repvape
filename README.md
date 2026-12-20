@@ -9,6 +9,8 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/n49473668-lgtm/repvap
 
 Dev mode: set `shared.repdev = true` to use the `repdev` folder instead of `repvape`.
 
+VM kit (Rust): `vm-core/` (Luau compiler + protector), `obfuscator/` (`vm-obfuscate` CLI), `server/` (`repvape-server`, axum + SQLite, key/HWID gate, AEAD chunks). `vm-loader.lua` at the repo root is the small loader for the server pack flow. Check with `LUAU=/tmp/luau/luau LUAU_COMPILE=/tmp/luau/luau-compile sh tests/check_vm_obfuscator.sh`.
+
 ## Chain
 
 `repvape/init.lua` -> `repvape/main.lua` -> `repvape/games/bedwars.luau`
