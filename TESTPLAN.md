@@ -57,3 +57,11 @@ UI tokens/themes/motion, control states, layout snapping, module error isolation
 4. Do 3 pull-backs within a minute: expect notification `Speed turned off after 3 pull-backs in a minute` and the module stays off.
 5. Respawn and throw an ender pearl: no flag, no pause.
 6. Turn `AntiFlag` off while a module is paused: the paused module comes back on and its `Speed` slider returns to the old value.
+7. While a module is paused by AntiFlag, turn it on and off by hand: the pause timer must not turn it back on.
+8. Turn on `Speed` and then `Fly`, trigger a pull-back: `Fly` (newest) is paused and `Speed` is untouched.
+
+## Offline tests (no Roblox needed)
+
+- `luau-compile --null` on `repvape/init.lua`, `repvape/main.lua`, `repvape/games/bedwars.luau`, `loader.lua`.
+- `luau tests/offline_antiflag.luau`: 12 AntiFlag cases with stub services.
+- `python3 tests/feature_checks.py`: 42 static checks across loader, Killaura limits, AntiFlag wiring, branding, settings, themes, self test, ERROR state and search.

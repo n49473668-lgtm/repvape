@@ -9767,6 +9767,36 @@ if PlaceId ~= 6872265039 then
 									local enabledAt = {}
 									local ignoreUntil = 0
 									local lastPos, lastRoot, lastVel, lastTime = nil, nil, nil, 0
+									local Candidates = { "Speed", "Fly", "LongJump" }
+									local originalToggle = {}
+									local enabledOrder = {}
+									local enableCount = 0
+									local pausing = false
+									local function hookModule(Module)
+										if not Module or originalToggle[Module] or type(Module.Toggle) ~= "function" then
+											return
+										end
+										local Original = Module.Toggle
+										originalToggle[Module] = Original
+										Module.Toggle = function(self, ...)
+											local Result = Original(self, ...)
+											if self.Enabled and not self.Removed then
+												enableCount += 1
+												enabledOrder[self] = enableCount
+											else
+												enabledOrder[self] = nil
+											end
+											if not pausing and paused[self] then
+												paused[self] = nil
+											end
+											return Result
+										end
+									end
+									local function hookCandidates()
+										for _, Name in Candidates do
+											hookModule(Rep.Modules[Name])
+										end
+									end
 									local function restoreSlow(Module, Rec)
 										if not Module or Module.Removed then
 											return
@@ -9796,13 +9826,14 @@ if PlaceId ~= 6872265039 then
 										end
 									end
 									local function pickCulprit()
-										local Culprit, Best = nil, -1
-										for _, Name in { "Speed", "Fly", "LongJump" } do
+										local Culprit, BestOrder, BestAt = nil, -1, -1
+										for _, Name in Candidates do
 											local Module = Rep.Modules[Name]
 											if Module and Module.Enabled and not Module.Removed then
+												local Order = enabledOrder[Module] or 0
 												local At = enabledAt[Module] or 0
-												if At > Best then
-													Culprit, Best = Module, At
+												if Order > BestOrder or (Order == BestOrder and At > BestAt) then
+													Culprit, BestOrder, BestAt = Module, Order, At
 												end
 											end
 										end
@@ -9831,9 +9862,9 @@ if PlaceId ~= 6872265039 then
 												end)
 											end
 											paused[Culprit] = { Until = Now + PauseTime.Value }
-											pcall(function()
-												Culprit:Toggle(false)
-											end)
+											pausing = true
+											pcall(Culprit.Toggle, Culprit, false)
+											pausing = false
 											notify(string.format("%s paused for %.1fs after a pull-back", Culprit.Name, PauseTime.Value))
 										end
 										local Limit = math.max(1, math.floor(MaxFlags.Value + 0.5))
@@ -9868,9 +9899,10 @@ if PlaceId ~= 6872265039 then
 												end
 											end
 										end
-										for _, Name in { "Speed", "Fly", "LongJump" } do
+										for _, Name in Candidates do
 											local Module = Rep.Modules[Name]
 											if Module then
+												hookModule(Module)
 												if Module.Enabled and not Module.Removed then
 													enabledAt[Module] = enabledAt[Module] or Now
 												else
@@ -9928,27 +9960,28 @@ if PlaceId ~= 6872265039 then
 												resumePaused()
 												table.clear(flags)
 												table.clear(enabledAt)
+												table.clear(enabledOrder)
 												lastPos, lastRoot, lastVel, lastTime = nil, nil, nil, 0
 												return
 											end
 											table.clear(slowed)
 											table.clear(paused)
 											table.clear(flags)
+											table.clear(enabledOrder)
 											lastPos, lastRoot, lastVel, lastTime = nil, nil, nil, 0
 											ignoreUntil = os.clock() + 0.5
+											hookCandidates()
 											AntiFlag:Clean(LocalPlayer.CharacterAdded:Connect(function()
 												ignoreUntil = os.clock() + 2.5
 												lastPos = nil
 											end))
 											AntiFlag:Clean(workspace.DescendantAdded:Connect(function(Instance)
-												if not Instance:IsA("BasePart") then
+												if not IgnoreLegit.Enabled or not Instance:IsA("BasePart") then
 													return
 												end
 												local Name = string.lower(Instance.Name)
 												if string.find(Name, "pearl", 1, true) or string.find(Name, "ender", 1, true) or string.find(Name, "teleport", 1, true) then
-													if IgnoreLegit.Enabled then
-														ignoreUntil = os.clock() + 1.5
-													end
+													ignoreUntil = os.clock() + 1.5
 												end
 											end))
 											AntiFlag:Clean(Services.RunService.Heartbeat:Connect(function()

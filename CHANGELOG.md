@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.4 (AntiFlag ownership + offline tests + lag trim)
+
+- AntiFlag: wraps the `Toggle` method of `Speed`, `Fly` and `LongJump` once each. A toggle that does not come from AntiFlag clears that module's pause record, so the pause timer only resumes a module that AntiFlag itself paused. Turning a paused module on and off by hand no longer lets the timer turn it back on.
+- AntiFlag: culprit choice now uses a toggle counter (`enabledOrder`) so the module enabled last wins even when two modules turn on between two frames; `enabledAt` stays as the fallback.
+- AntiFlag lag trims: the candidate name list is built once instead of every frame; the `DescendantAdded` handler exits at once when `Ignore legit teleports` is off.
+- Offline tests added: `tests/offline_antiflag.luau` (runs the real AntiFlag block in plain Luau with stub Roblox services, 12 cases) and `tests/feature_checks.py` (static wiring checks for every fork feature).
+
+
 ## 0.4.3 (Killaura limits + AntiFlag)
 
 - Killaura: `Swing range` ceiling and default now 40 (was 60); `Attack range` ceiling and default now 45 (was 60); preset tooltip reads `Custom: swing up to 40, attack up to 45`; old saved values above the new ceilings are clamped when Killaura turns on.
