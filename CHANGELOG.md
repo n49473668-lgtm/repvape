@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (max range)
+
+- Killaura: `Swing range` and `Attack range` default 60 (max 60), `Range preset` defaults to `Custom`, multi-target cap raised from 1 to 8 so one pass can swing at up to 8 valid targets.
+- Reach: `Attack Range` default 60, `Range preset` defaults to `Custom`.
+
 ## 0.3.0 (overhaul, slices 1-2)
 
 - `init.lua`: every executor call (`readfile`, `writefile`, `isfile`, `isfolder`, `makefolder`, `listfiles`, `HttpGet`, `JSONDecode`) goes through a guarded wrapper; each downloaded file and `commit.txt` is verified by reading it back; `commit.txt` is compared against the content read from disk; missing `main.lua` logs one warning and stops.
