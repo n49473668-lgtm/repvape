@@ -5,236 +5,328 @@
 <title>repvape UI mockup</title>
 <style>
 @font-face { font-family: "Proxima"; src: url("../repvape/ui/assets/dropdown/proxima.ttf"); }
-@font-face { font-family: "Proxima"; font-weight: 700; src: url("../repvape/ui/assets/dropdown/proximabd.ttf"); }
+@font-face { font-family: "Proxima"; font-weight: 600; src: url("../repvape/ui/assets/dropdown/proximabd.ttf"); }
 :root {
-  --main: rgb(26,25,26);
-  --panel: rgb(21,20,21);
-  --deep: rgb(16,15,16);
-  --hover: rgb(35,34,35);
-  --track: rgb(41,40,41);
-  --edge: rgb(48,47,48);
-  --text: rgb(200,200,200);
-  --secondary: rgb(163,163,163);
-  --arrow: rgb(140,140,140);
-  --arrow-hover: rgb(220,220,220);
-  --stroke: rgb(85,85,85);
-  --input: rgb(20,20,20);
-  --primary: rgb(209,209,209);
-  --accent: rgb(6,161,126);
-  --green: rgb(5,134,105);
-  --radius: 8px;
+  --panel: rgba(19,19,23,0.88);
+  --panel-head: rgba(13,13,16,0.92);
+  --row: rgba(255,255,255,0.02);
+  --row-hi: rgba(255,255,255,0.055);
+  --edge: rgba(255,255,255,0.075);
+  --text: rgba(232,232,238,0.92);
+  --muted: rgba(168,168,178,0.85);
+  --dim: rgba(120,120,130,0.75);
+  --track: rgba(255,255,255,0.10);
+  --accent: #8b7cf6;
+  --accent-2: #6f8cff;
+  --green: #18b88e;
+  --star: #f5a623;
+  --radius: 10px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1600px; height: 1000px; overflow: hidden; }
+html, body { width: 1600px; height: 900px; overflow: hidden; }
 body {
   font-family: "Proxima", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
+  font-size: 12px;
   background:
-    radial-gradient(900px 600px at 75% 20%, rgba(38,110,92,0.35), transparent 65%),
-    radial-gradient(800px 700px at 15% 85%, rgba(54,49,120,0.40), transparent 65%),
-    linear-gradient(135deg, #14161c 0%, #1b2330 45%, #16221f 100%);
+    radial-gradient(900px 520px at 78% 10%, rgba(122,162,255,0.75), transparent 70%),
+    radial-gradient(700px 460px at 30% 70%, rgba(74,111,201,0.55), transparent 70%),
+    linear-gradient(180deg, #6f97e6 0%, #8fb2ee 34%, #a9c3f2 52%, #7c8ea9 70%, #5c6779 100%);
   position: relative;
+  user-select: none;
 }
-.bg-blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
-.b1 { width: 520px; height: 360px; left: 900px; top: 480px; background: #2e6f5f; }
-.b2 { width: 460px; height: 420px; left: 220px; top: 520px; background: #3e3a78; }
-.b3 { width: 300px; height: 300px; left: 1150px; top: 120px; background: #1d4c68; }
-
-/* watermark top right */
-.watermark { position: absolute; right: 46px; top: 34px; text-align: right; }
-.watermark .brand { font-weight: 700; font-size: 34px; letter-spacing: 0.5px; color: #f2f2f2; text-shadow: 1px 1px 0 rgba(0,0,0,.55); }
-.watermark .sub { margin-top: 2px; font-size: 16px; color: #d8d8d8; opacity: .85; text-shadow: 1px 1px 0 rgba(0,0,0,.5); }
-
-/* category row */
-.cats { position: absolute; left: 40px; top: 34px; display: flex; gap: 10px; }
-.cat {
-  padding: 9px 16px; background: var(--main); border: 1px solid rgba(255,255,255,0.07);
-  border-radius: 7px; font-size: 14px; color: var(--arrow); box-shadow: 0 8px 24px rgba(0,0,0,.45);
+.ground {
+  position: absolute; left: -200px; right: -200px; top: 560px; bottom: -80px;
+  background:
+    repeating-linear-gradient(115deg, rgba(0,0,0,0.22) 0 42px, rgba(0,0,0,0.10) 42px 84px),
+    repeating-linear-gradient(25deg, rgba(255,255,255,0.05) 0 60px, transparent 60px 120px),
+    linear-gradient(180deg, #6c7688 0%, #4e5869 60%, #3a4352 100%);
+  transform: perspective(700px) rotateX(48deg) scale(1.4);
+  transform-origin: 50% 0%;
+  filter: blur(6px);
 }
-.cat.on { color: var(--arrow-hover); border-color: rgba(6,161,126,.55); }
+.sky-cloud { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.42); filter: blur(26px); }
+.c1 { width: 380px; height: 110px; left: 240px; top: 250px; }
+.c2 { width: 300px; height: 90px; left: 1020px; top: 330px; }
+.c3 { width: 240px; height: 70px; left: 560px; top: 420px; }
+
+/* sidebar */
+.side {
+  position: absolute; left: 30px; top: 26px; width: 200px; height: 792px;
+  background: var(--panel); border: 1px solid var(--edge); border-radius: 12px;
+  backdrop-filter: blur(22px) saturate(1.15);
+  box-shadow: 0 22px 50px rgba(8,12,26,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+  padding: 16px 12px 12px; display: flex; flex-direction: column;
+}
+.brand {
+  display: flex; align-items: baseline; gap: 7px; padding: 2px 6px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.06); margin-bottom: 10px;
+}
+.brand .word { font-weight: 600; font-size: 21px; letter-spacing: 0.6px; color: #f7f7fb; }
+.brand .dot { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px rgba(139,124,246,.9); }
+.nav { display: flex; flex-direction: column; gap: 3px; }
+.item { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: 7px; color: var(--muted); }
+.item .ic { width: 20px; height: 20px; border-radius: 5px; background: rgba(255,255,255,0.06); display: grid; place-items: center; }
+.item .ic svg { width: 13px; height: 13px; stroke: rgba(210,210,225,.85); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.item .nm { font-size: 13px; letter-spacing: .2px; }
+.item.on { background: linear-gradient(90deg, rgba(139,124,246,0.22), rgba(139,124,246,0.05)); color: #f2f1ff; box-shadow: inset 2px 0 0 var(--accent); }
+.item.on .ic { background: rgba(139,124,246,0.28); }
+.item.on .ic svg { stroke: #cdc7ff; }
+.item .tag { margin-left: auto; font-size: 10px; color: var(--dim); }
+.nav-sep { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 4px; }
+.side-foot { margin-top: auto; padding: 10px 8px 2px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; color: var(--dim); font-size: 11px; }
+.side-foot b { color: var(--muted); font-weight: 500; }
+
+/* search bar */
+.search {
+  position: absolute; left: 50%; top: 22px; transform: translateX(-50%);
+  width: 430px; height: 38px; border-radius: 19px;
+  background: rgba(15,15,19,0.86); border: 1px solid var(--edge);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 34px rgba(8,12,26,0.40), inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex; align-items: center; gap: 10px; padding: 0 16px; color: var(--muted);
+}
+.search svg { width: 15px; height: 15px; stroke: rgba(190,190,205,.8); fill: none; stroke-width: 1.8; stroke-linecap: round; }
+.search .ph { font-size: 13px; flex: 1; }
+.search .kbd { font-size: 10px; color: var(--dim); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; padding: 2px 6px; background: rgba(255,255,255,0.03); }
+
+/* watermark */
+.watermark { position: absolute; right: 34px; top: 26px; text-align: right; }
+.watermark .w1 { font-weight: 600; font-size: 28px; letter-spacing: .4px; color: #f6f6fb; text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 18px rgba(20,30,60,.45); }
+.watermark .w2 { font-size: 13px; color: rgba(236,238,248,.86); text-shadow: 0 1px 2px rgba(0,0,0,.55); margin-top: -2px; }
 
 /* windows */
+.cols { position: absolute; left: 246px; top: 78px; display: flex; align-items: flex-start; gap: 11px; }
 .win {
-  position: absolute; background: rgba(26,25,26,0.94); border: 1px solid rgba(255,255,255,0.09);
-  border-radius: var(--radius); box-shadow: 0 14px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,0.04);
+  width: 180px; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--radius);
+  backdrop-filter: blur(22px) saturate(1.12);
+  box-shadow: 0 18px 44px rgba(6,10,22,0.46), inset 0 1px 0 rgba(255,255,255,0.055);
   overflow: hidden;
 }
 .win .head {
-  height: 40px; display: flex; align-items: center; justify-content: space-between;
-  padding: 0 12px; background: rgba(20,19,20,0.96); border-bottom: 1px solid rgba(255,255,255,0.06);
+  height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  background: var(--panel-head); border-bottom: 1px solid rgba(255,255,255,0.055);
 }
-.win .brand { font-weight: 700; font-size: 15px; color: #f0f0f0; letter-spacing: .3px; }
-.win .chev { color: var(--arrow); font-size: 13px; }
-.win .title { padding: 9px 14px 4px; font-size: 13px; color: var(--secondary); letter-spacing: .6px; text-transform: uppercase; }
-.body { padding: 4px 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.win .head .ic { width: 18px; height: 18px; border-radius: 5px; background: rgba(139,124,246,0.16); display: grid; place-items: center; }
+.win .head .ic svg { width: 11px; height: 11px; stroke: #c9c2ff; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.win .head .ttl { font-size: 12.5px; font-weight: 600; letter-spacing: .35px; color: rgba(240,240,246,.95); flex: 1; }
+.win .head .dots { color: var(--dim); font-size: 15px; letter-spacing: 1px; line-height: 1; padding-bottom: 7px; }
+.rows { padding: 5px 5px 7px; display: flex; flex-direction: column; gap: 1px; }
+.mod { display: flex; align-items: center; gap: 6px; height: 25px; padding: 0 7px 0 8px; border-radius: 5px; color: var(--muted); }
+.mod .lbl { font-size: 12px; letter-spacing: .1px; white-space: nowrap; }
+.badge { font-size: 8px; font-weight: 600; letter-spacing: .5px; padding: 1.5px 4px; border-radius: 3px; line-height: 1.1; }
+.badge.repl { background: rgba(139,124,246,.20); color: #c4bbff; }
+.badge.upd { background: rgba(111,140,255,.22); color: #b9c8ff; }
+.badge.new { background: rgba(111,140,255,.30); color: #dbe4ff; }
+.right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; }
+.sw { width: 22px; height: 12px; border-radius: 7px; background: var(--track); position: relative; flex: none; }
+.sw i { position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: rgba(190,190,205,.75); }
+.sw.on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 10px rgba(139,124,246,.45); }
+.sw.on i { left: 12px; background: #fff; }
+.star { color: var(--star); font-size: 12px; line-height: 1; filter: drop-shadow(0 0 4px rgba(245,166,35,.45)); }
 
-.mod {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 10px; border-radius: 5px; background: var(--input); border: 1px solid rgba(255,255,255,0.04);
-}
-.mod.on { background: linear-gradient(90deg, rgba(6,161,126,.16), rgba(20,20,20,0.9)); }
-.mod .lbl { font-size: 14px; color: var(--arrow-hover); }
-.mod .extra { font-size: 12px; color: var(--accent); margin-left: 8px; }
-.tog { width: 34px; height: 18px; border-radius: 10px; background: var(--track); position: relative; flex: none; }
-.tog i { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--arrow); display: block; }
-.tog.on { background: var(--green); }
-.tog.on i { left: 18px; background: #eafff9; }
+/* expanded module */
+.exp { margin: 2px 5px 6px; padding: 8px 8px 6px; border-radius: 7px; background: rgba(255,255,255,0.035); border: 1px solid rgba(139,124,246,0.22); }
+.mod.open { background: linear-gradient(90deg, rgba(139,124,246,0.20), rgba(139,124,246,0.04)); color: #f2f1ff; box-shadow: inset 2px 0 0 var(--accent); border-radius: 5px 5px 0 0; height: 26px; }
+.exp .line { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 23px; font-size: 11.5px; color: var(--muted); }
+.exp .line .v { color: rgba(236,236,244,.92); font-size: 11px; }
+.exp .slider { height: 5px; border-radius: 3px; background: var(--track); flex: 1; position: relative; margin: 0 2px; }
+.exp .slider i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.exp .slider::after { content: ""; position: absolute; right: -2px; top: -5px; width: 15px; height: 15px; border-radius: 50%; background: #f4f4f8; box-shadow: 0 2px 6px rgba(0,0,0,.5); border: 2px solid rgba(139,124,246,.55); box-sizing: border-box; }
+.exp .sub { display: flex; align-items: center; gap: 6px; height: 23px; font-size: 11.5px; color: var(--muted); }
+.exp .sub .arr { margin-left: auto; color: var(--dim); font-size: 10px; }
+.exp .swatch { width: 30px; height: 11px; border-radius: 3px; background: linear-gradient(90deg, #ff5d7a, #ffb35c); border: 1px solid rgba(255,255,255,.18); }
 
-.settings { margin: 2px 4px 8px; padding: 8px 8px 6px; border-left: 2px solid rgba(6,161,126,.35); display: flex; flex-direction: column; gap: 7px; }
-.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
-.row .name { color: var(--secondary); }
-.row .val { color: var(--primary); }
-.slider { height: 6px; border-radius: 3px; background: var(--track); position: relative; flex: 1; margin: 0 4px; }
-.slider i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--accent); display: block; }
-.slider::after { content: ""; position: absolute; right: -6px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #f4f4f4; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
-.slider.full::after { right: 24px; }
-
-.drop { background: var(--input); border: 1px solid var(--stroke); border-radius: 5px; padding: 4px 10px; font-size: 13px; color: var(--arrow-hover); }
-.drop::after { content: "  ▾"; color: var(--arrow); }
-.btn { background: var(--hover); border: 1px solid rgba(255,255,255,.08); border-radius: 5px; padding: 6px 0; text-align: center; font-size: 13px; color: var(--arrow-hover); }
-
-/* theme dropdown open */
-.menu { position: absolute; right: 14px; top: 146px; width: 152px; background: #171617; border: 1px solid var(--stroke); border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.6); overflow: hidden; z-index: 5; }
-.menu div { padding: 7px 12px; font-size: 13px; color: var(--secondary); }
-.menu div.sel { color: #e9fff9; background: rgba(6,161,126,.22); border-left: 2px solid var(--accent); }
-
-/* swatch */
-.swatch { width: 64px; height: 16px; border-radius: 4px; background: hsl(332, 85%, 68%); border: 1px solid rgba(255,255,255,.2); }
-
-/* hud */
-.hud { position: absolute; left: 40px; bottom: 34px; width: 330px; background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.07); border-radius: 6px; padding: 9px 12px; font-family: Menlo, Consolas, monospace; font-size: 12px; color: #e6e6e6; line-height: 1.5; }
-.hud b { color: #9cf5dc; font-weight: 600; }
-
-/* round open button */
-.round { position: absolute; right: 26px; bottom: 26px; width: 46px; height: 46px; border-radius: 50%; background: rgba(18,18,21,.92); border: 1px solid rgba(255,255,255,.10); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 20px; color: #f1f1f1; box-shadow: 0 8px 20px rgba(0,0,0,.55); }
-.noti { position: absolute; right: 22px; top: 356px; width: 240px; background: rgba(24,23,24,.95); border: 1px solid rgba(255,255,255,.08); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 12px; box-shadow: 0 10px 26px rgba(0,0,0,.5); }
-.noti .n1 { font-size: 13px; color: #f0f0f0; }
-.noti .n2 { font-size: 12px; color: var(--secondary); margin-top: 2px; }
+/* profiles */
+.pin { margin: 6px 8px 6px; height: 26px; border-radius: 6px; border: 1px solid var(--edge); background: rgba(255,255,255,0.03); display: flex; align-items: center; padding: 0 9px; color: var(--dim); font-size: 11.5px; }
+.prof { display: flex; align-items: center; justify-content: space-between; height: 25px; padding: 0 8px; border-radius: 5px; color: var(--muted); font-size: 12px; }
+.prof.sel { background: linear-gradient(90deg, rgba(139,124,246,0.85), rgba(111,140,255,0.65)); color: #fff; font-weight: 600; box-shadow: 0 4px 12px rgba(111,124,246,.35); }
+.prof .ge { opacity: .55; font-size: 10px; }
+.prof-note { padding: 4px 10px 10px; font-size: 10.5px; color: var(--dim); }
 </style>
 </head>
 <body>
-<div class="bg-blob b1"></div><div class="bg-blob b2"></div><div class="bg-blob b3"></div>
+<div class="ground"></div>
+<div class="sky-cloud c1"></div><div class="sky-cloud c2"></div><div class="sky-cloud c3"></div>
 
-<div class="cats">
-  <div class="cat on">Combat</div>
-  <div class="cat">Blatant</div>
-  <div class="cat">Render</div>
-  <div class="cat">Utility</div>
-  <div class="cat">World</div>
-  <div class="cat">Inventory</div>
-  <div class="cat">Kits</div>
-  <div class="cat">Profiles</div>
-  <div class="cat">Favorites</div>
+<!-- sidebar -->
+<div class="side">
+  <div class="brand"><span class="word">repvape</span><span class="dot"></span></div>
+  <div class="nav">
+    <div class="item on"><span class="ic"><svg viewBox="0 0 16 16"><path d="M2.5 13.5L13.5 2.5M9.5 2.5h4v4M6 10l-2 2"/></svg></span><span class="nm">Combat</span></div>
+    <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><path d="M8 2l5 3v6l-5 3-5-3V5z"/><path d="M8 2v6l5-3M8 8l-5-3M8 8v6"/></svg></span><span class="nm">Blatant</span></div>
+    <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span><span class="nm">Render</span></div>
+    <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><path d="M10.5 2.5l3 3-6.8 6.8-3.2.6.6-3.2z"/><path d="M9 4l3 3"/></svg></span><span class="nm">Utility</span></div>
+    <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/></svg></span><span class="nm">World</span></div>
+    <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><path d="M5.5 5V3.8a2.5 2.5 0 015 0V5M3.5 5h9l.7 8.5h-10.4z"/></svg></span><span class="nm">Inventory</span></div>
+    <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><path d="M8 2l5.5 2.2-5.5 2.2L2.5 4.2z"/><path d="M2.5 8L8 10.2 13.5 8M2.5 11.6L8 13.8l5.5-2.2"/></svg></span><span class="nm">Kits</span></div>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="item"><span class="ic"><svg viewBox="0 0 16 16"><path d="M2.5 4.5h4l1.3 1.5h5.7v7.5h-11z"/></svg></span><span class="nm">Profiles</span><span class="tag">default</span></div>
+  <div class="side-foot"><span>Theme <b>Crimson</b></span><span>repvape</span></div>
 </div>
 
+<!-- search -->
+<div class="search">
+  <svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4"/><path d="M10.4 10.4L14 14"/></svg>
+  <span class="ph">Search modules</span>
+  <span class="kbd">RightShift</span>
+</div>
+
+<!-- watermark -->
 <div class="watermark">
-  <div class="brand">repvape</div>
-  <div class="sub">silent</div>
+  <div class="w1">repvape</div>
+  <div class="w2">silent</div>
 </div>
 
-<div class="noti">
-  <div class="n1">Self test</div>
-  <div class="n2">5 passed, 0 failed, 3 modules enabled</div>
-</div>
+<!-- category windows -->
+<div class="cols">
 
-<!-- Combat window -->
-<div class="win" style="left:40px; top:96px; width:288px;">
-  <div class="head"><span class="brand">repvape</span><span class="chev">Combat ▾</span></div>
-  <div class="title">Modules</div>
-  <div class="body">
-    <div>
-      <div class="mod on"><span class="lbl">Killaura <span class="extra">Custom 60</span></span><span class="tog on"><i></i></span></div>
-      <div class="settings">
-        <div class="row"><span class="name">Range preset</span><span class="drop">Custom</span></div>
-        <div class="row"><span class="name">Swing range</span><div class="slider full"><i style="width:100%"></i></div><span class="val">60 studs</span></div>
-        <div class="row"><span class="name">Attack range</span><div class="slider full"><i style="width:100%"></i></div><span class="val">60 studs</span></div>
-        <div class="row"><span class="name">Max angle</span><div class="slider full"><i style="width:100%"></i></div><span class="val">360</span></div>
-        <div class="row"><span class="name">Air hit chance</span><div class="slider full"><i style="width:100%"></i></div><span class="val">100 - 100</span></div>
-        <div class="row"><span class="name">Debug HUD</span><span class="tog on"><i></i></span></div>
-      </div>
+  <!-- Combat -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><path d="M2.5 13.5L13.5 2.5M9.5 2.5h4v4"/></svg></span><span class="ttl">Combat</span><span class="dots">⋮</span></div>
+    <div class="rows">
+      <div class="mod"><span class="lbl">NoMoreKnockback</span><span class="badge repl right">REPLACED</span></div>
+      <div class="mod"><span class="lbl">AntiAssist</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoClicker</span><span class="right"><span class="sw"></span></span></div>
     </div>
-    <div>
-      <div class="mod on"><span class="lbl">Reach <span class="extra">Custom 60</span></span><span class="tog on"><i></i></span></div>
-      <div class="settings">
-        <div class="row"><span class="name">Range preset</span><span class="drop">Custom</span></div>
-        <div class="row"><span class="name">Attack Range</span><div class="slider full"><i style="width:100%"></i></div><span class="val">60 studs</span></div>
-        <div class="row"><span class="name">Break Range</span><div class="slider"><i style="width:56%"></i></div><span class="val">18 studs</span></div>
-        <div class="row"><span class="name">Place Range</span><div class="slider"><i style="width:38%"></i></div><span class="val">24</span></div>
-        <div class="btn">Sync to legit range</div>
-      </div>
+    <div class="rows" style="padding-top:0;">
+      <div class="mod open"><span class="lbl">Killaura</span><span class="right"><span class="sw on"><i></i></span></span></div>
     </div>
-    <div class="mod"><span class="lbl">SilentAim</span><span class="tog"><i></i></span></div>
-    <div class="mod"><span class="lbl">TriggerBot</span><span class="tog"><i></i></span></div>
-    <div class="mod"><span class="lbl">Velocity</span><span class="tog"><i></i></span></div>
+    <div class="exp">
+      <div class="line"><span>Range</span><div class="slider"><i></i></div><span class="v">60 studs</span></div>
+      <div class="sub"><span>Target particles</span><span class="right"><span class="sw on"><i></i></span></span></div>
+      <div class="sub"><span>Target color</span><span class="right"><span class="swatch"></span></span></div>
+      <div class="sub"><span>Custom animation</span><span class="right"><span class="sw"></span></span></div>
+      <div class="sub"><span>Limit to items</span><span class="right"><span class="sw"></span></span></div>
+      <div class="sub"><span>Swing only</span><span class="right"><span class="sw on"><i></i></span></span></div>
+    </div>
+    <div class="rows" style="padding-top:0;">
+      <div class="mod"><span class="lbl">Reach</span><span class="right"><span class="sw on"><i></i></span></span></div>
+      <div class="mod"><span class="lbl">SilentAim</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">SilentAura</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Sprint</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">TriggerBot</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Velocity</span><span class="right"><span class="sw"></span></span></div>
+    </div>
   </div>
-</div>
 
-<!-- Render window -->
-<div class="win" style="left:352px; top:96px; width:238px;">
-  <div class="head"><span class="brand">repvape</span><span class="chev">Render ▾</span></div>
-  <div class="title">Modules</div>
-  <div class="body">
-    <div class="mod on"><span class="lbl">ESP</span><span class="tog on"><i></i></span></div>
-    <div class="mod on"><span class="lbl">BedESP <span class="extra">Live</span></span><span class="tog on"><i></i></span></div>
-    <div class="mod"><span class="lbl">Chams</span><span class="tog"><i></i></span></div>
-    <div class="mod on"><span class="lbl">ItemESP</span><span class="tog on"><i></i></span></div>
-    <div class="mod"><span class="lbl">StorageESP</span><span class="tog"><i></i></span></div>
-    <div class="mod"><span class="lbl">Sprite</span><span class="tog"><i></i></span></div>
-    <div class="mod"><span class="lbl">Target Info</span><span class="tog"><i></i></span></div>
+  <!-- Blatant -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><path d="M8 2l5 3v6l-5 3-5-3V5z"/></svg></span><span class="ttl">Blatant</span><span class="dots">⋮</span></div>
+    <div class="rows">
+      <div class="line" style="display:flex;align-items:center;gap:8px;height:25px;padding:0 8px;color:var(--muted);font-size:12px;"><span>Target Check</span><div class="slider" style="height:5px;border-radius:3px;background:var(--track);flex:1;position:relative;"><i style="position:absolute;left:0;top:0;bottom:0;width:60%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:block;"></i></div><span class="sw" style="margin-left:2px;"></span></div>
+      <div class="line" style="display:flex;align-items:center;gap:8px;height:25px;padding:0 8px;color:var(--muted);font-size:12px;"><span>Min Check</span><div class="slider" style="height:5px;border-radius:3px;background:var(--track);flex:1;position:relative;"><i style="position:absolute;left:0;top:0;bottom:0;width:35%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent-2));display:block;"></i></div><span class="sw on"><i></i></span></div>
+      <div class="mod"><span class="lbl">Keep Chat</span><span class="right"><span class="sw"></span></span></div>
+    </div>
+    <div class="exp" style="margin-top:3px;">
+      <div class="line" style="color:#f2f1ff;"><span>Keep Chat</span><span class="v">Show</span></div>
+      <div class="line"><span style="margin-left:2px;">Messages</span><span class="v">All</span></div>
+    </div>
+    <div class="rows" style="padding-top:0;">
+      <div class="mod"><span class="lbl">Longjump</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">NoFall</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">NoSlow</span><span class="right"><span class="star">★</span></span></div>
+      <div class="mod"><span class="lbl">ProjectileAimbot</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">ProjectileTrajectories</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Speed</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Spider</span><span class="right"><span class="sw"></span></span></div>
+    </div>
   </div>
-</div>
 
-<!-- Settings window -->
-<div class="win" style="left:622px; top:96px; width:330px; height:632px;">
-  <div class="head"><span class="brand">repvape</span><span class="chev">Settings ▾</span></div>
-  <div class="title">GUI</div>
-  <div class="body">
-    <div class="row"><span class="name">Theme</span><span class="drop">Crimson</span></div>
-    <div class="row"><span class="name">GUI route</span><span class="drop">Auto</span></div>
-    <div class="row"><span class="name">Reduced motion</span><span class="tog"><i></i></span></div>
-    <div class="row"><span class="name">Blur background</span><span class="tog on"><i></i></span></div>
-    <div class="btn">Run self test</div>
-    <div class="row"><span class="name">Brand text</span><span class="drop">repvape</span></div>
-    <div class="row"><span class="name">Brand color</span><span class="swatch"></span></div>
-    <div class="row"><span class="name">Scale</span><div class="slider"><i style="width:46%"></i></div><span class="val">1</span></div>
-    <div class="btn">Reset GUI positions</div>
-    <div class="btn">Sort GUI</div>
+  <!-- Render -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><path d="M1.5 8s2.4-4.2 6.5-4.2S14.5 8 14.5 8s-2.4 4.2-6.5 4.2S1.5 8 1.5 8z"/><circle cx="8" cy="8" r="1.8"/></svg></span><span class="ttl">Render</span><span class="dots">⋮</span></div>
+    <div class="rows">
+      <div class="mod"><span class="lbl">BedESP</span><span class="right"><span class="sw on"><i></i></span></span></div>
+      <div class="mod"><span class="lbl">BedPlates</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Chams</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">CropESP</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">ESP</span><span class="right"><span class="sw on"><i></i></span></span></div>
+      <div class="mod"><span class="lbl">FPSBooster</span><span class="right"><span class="star">★</span></span></div>
+      <div class="mod"><span class="lbl">HeadBlockESP</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">ItemESP</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">KitDisplay</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">KitESP</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Shaders</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">SkinChanger</span><span class="right"><span class="star">★</span></span></div>
+      <div class="mod"><span class="lbl">StorageESP</span><span class="right"><span class="sw"></span></span></div>
+    </div>
   </div>
-  <div class="title">Notifications</div>
-  <div class="body">
-    <div class="row"><span class="name">Notifications</span><span class="tog on"><i></i></span></div>
-    <div class="row"><span class="name">Toggle alert</span><span class="tog on"><i></i></span></div>
-  </div>
-  <div class="title">Settings</div>
-  <div class="body">
-    <div class="row"><span class="name">Rebind GUI</span><span class="drop">RightShift</span></div>
-    <div class="btn">Self destruct</div>
-  </div>
-</div>
-<div class="menu">
-  <div>Dark</div><div>Light</div><div>Pink</div><div>Blue</div><div>Midnight</div><div class="sel">Crimson</div>
-</div>
 
-<!-- Blatant window -->
-<div class="win" style="left:980px; top:96px; width:248px;">
-  <div class="head"><span class="brand">repvape</span><span class="chev">Blatant ▾</span></div>
-  <div class="title">Modules</div>
-  <div class="body">
-    <div class="mod on"><span class="lbl">HitBoxes <span class="extra">14.4</span></span><span class="tog on"><i></i></span></div>
-    <div class="mod"><span class="lbl">Fly</span><span class="tog"><i></i></span></div>
-    <div class="mod"><span class="lbl">Speed</span><span class="tog"><i></i></span></div>
-    <div class="mod on"><span class="lbl">NoFall</span><span class="tog on"><i></i></span></div>
-    <div class="mod"><span class="lbl">Spider</span><span class="tog"><i></i></span></div>
-    <div class="mod"><span class="lbl">ProjectileAura</span><span class="tog"><i></i></span></div>
+  <!-- Utility -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><path d="M10.5 2.5l3 3-6.8 6.8-3.2.6.6-3.2z"/></svg></span><span class="ttl">Utility</span><span class="dots">⋮</span></div>
+    <div class="rows">
+      <div class="mod"><span class="lbl">AutoShoot</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoVoidDrop</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">CheatDetector</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">DeviceSpyder</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">PaidLogs</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">InfiniteFlyScript</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">KitBlinder</span><span class="right"><span class="sw on"><i></i></span></span></div>
+      <div class="mod"><span class="lbl">MatchHistoryViewer</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">NickFinder</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">PickUpRange</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Scaffold</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Selfmine</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">StaffDetector</span><span class="right"><span class="sw on"><i></i></span></span></div>
+      <div class="mod"><span class="lbl">StartGlitch</span><span class="right"><span class="sw"></span></span></div>
+    </div>
   </div>
-</div>
 
-<div class="hud">
-  Killaura  preset <b>Custom</b>  attack <b>60</b>  swing <b>60</b><br>
-  swings 37 (1.5/s)  attacks 37 (1.5/s)<br>
-  hit/miss: server side  hook: <b>on</b>
-</div>
+  <!-- World -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c2 2 2 9 0 11M8 2.5c-2 2-2 9 0 11"/></svg></span><span class="ttl">World</span><span class="dots">⋮</span></div>
+    <div class="rows">
+      <div class="mod"><span class="lbl">FreePlace</span><span class="right"><span class="badge repl">REPLACED</span><span class="badge upd">UPDATED</span></span></div>
+      <div class="mod"><span class="lbl">AntiAFK</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoTool</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">BedAssist</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">BedProtector</span><span class="right"><span class="star">★</span></span></div>
+      <div class="mod"><span class="lbl">BlockIn</span><span class="right"><span class="star">★</span></span></div>
+      <div class="mod"><span class="lbl">ChestSteal</span><span class="right"><span class="star">★</span></span></div>
+      <div class="mod"><span class="lbl">FastProjectile</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Freecam</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">KitSpy</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">Nuker</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">PowerMine</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">ProximityExtender</span><span class="right"><span class="badge new">NEW</span></span></div>
+    </div>
+  </div>
 
-<div class="round">R</div>
+  <!-- Inventory -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><path d="M5.5 5V3.8a2.5 2.5 0 015 0V5M3.5 5h9l.7 8.5h-10.4z"/></svg></span><span class="ttl">Inventory</span><span class="dots">⋮</span></div>
+    <div class="rows">
+      <div class="mod"><span class="lbl">ArmorSwitch</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoBank</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoBuy</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoChestSteal</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoConsume</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoFish</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoHotbar</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">AutoStore</span><span class="right"><span class="sw"></span></span></div>
+      <div class="mod"><span class="lbl">FastConsume</span><span class="right"><span class="sw"></span></span></div>
+    </div>
+  </div>
+
+  <!-- Profiles -->
+  <div class="win">
+    <div class="head"><span class="ic"><svg viewBox="0 0 16 16"><path d="M2.5 4.5h4l1.3 1.5h5.7v7.5h-11z"/></svg></span><span class="ttl">Profiles</span><span class="dots">⋮</span></div>
+    <div class="pin">Type name</div>
+    <div class="rows" style="padding-top:0; gap:2px;">
+      <div class="prof sel"><span>default</span><span class="ge">4 configs</span></div>
+      <div class="prof"><span>silent</span><span class="ge">ghost</span></div>
+      <div class="prof"><span>test1</span><span class="ge">ge</span></div>
+      <div class="prof"><span>test2</span><span class="ge">ge</span></div>
+      <div class="prof"><span>closet</span><span class="ge">ge</span></div>
+      <div class="prof"><span>panic</span><span class="ge">ge</span></div>
+      <div class="prof" style="color:var(--dim);"><span>+ Save current</span><span class="ge">new</span></div>
+    </div>
+    <div class="prof-note">Profiles save your modules, binds and settings.</div>
+  </div>
+
+</div>
 </body>
 </html>
