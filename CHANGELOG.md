@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 (Killaura limits + AntiFlag)
+
+- Killaura: `Swing range` ceiling and default now 40 (was 60); `Attack range` ceiling and default now 45 (was 60); preset tooltip reads `Custom: swing up to 40, attack up to 45`; old saved values above the new ceilings are clamped when Killaura turns on.
+- New Blatant module `AntiFlag` (format matches the other extra modules: `Blatant:CreateModule` + `CreateSlider`/`CreateToggle`, own `[repvape] ... Blatant/AntiFlag` load guard): watches the local root part per `Heartbeat`; a large snap that opposes the last velocity (or is more than 2.2x the detect distance) counts as an anticheat pull-back. On a pull-back it lowers the `Speed` slider of the enabled module that caused it (`Speed`, `Fly` or `LongJump`, newest enabled wins) by `Slow factor` for `Slow time`, pauses that module for `Pause time`, and turns it off once `Pull-backs to disable` (default 3) pull-backs happen inside 60 s. Respawns (`CharacterAdded`), dead characters, lobby state and parts named like ender pearls or teleports are ignored for a short window. Options: `Pause time`, `Slow time`, `Slow factor`, `Detect distance`, `Pull-backs to disable`, `Notifications`, `Ignore legit teleports`.
+
+
 ## 0.4.2 (repvape branding + visual customisation)
 
 - Text GUI watermark: the Vape v4 logo images are hidden and replaced with a text brand (`repvape`) that follows the custom font and keeps the shadow clone.

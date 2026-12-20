@@ -4964,7 +4964,7 @@ end else if dx~=dp then dp,dq=dx,dx.C0 end if aY.Storage.Attacking and not b0.En
 random(1,360)),a.rad(a.random(1,360))),Time=0.12}}end for dA,dB in be[bX.Value]do if not bh.Enabled or not aY.Storage.Attacking or b0.Enabled or cu~=dr or not dx.Parent then break end local dC=dz and(
 bZ.Enabled and 0.001 or 0.1)or dB.Time/a.max(bY.Value,0.01)local dD=M.TweenService:Create(dx,t.new(dC,q.EasingStyle.Linear),{C0=(dq)*dB.CFrame})dD:Play()dD.Completed:Wait()dz=false end elseif ds then
 ds=false M.TweenService:Create(dx,t.new(bZ.Enabled and 0.001 or 0.3,q.EasingStyle.Exponential),{C0=dq}):Play()end if not ds then d.wait()end end until not bh.Enabled or not bW.Enabled or cu~=dr end bh
-=bb.Categories.Blatant:CreateModule{Name='Killaura',Function=function(dr)if dr then cu+=1 cp=F()local ds=cu Reset()local dt=aY.Controllers.SwordController.playSwordEffect b1=dt b2=function(du,dv,dw,dx
+=bb.Categories.Blatant:CreateModule{Name='Killaura',Function=function(dr)if dr then if bk and bk.Value>40 then bk:SetValue(40)end if bl and bl.Value>45 then bl:SetValue(45)end cu+=1 cp=F()local ds=cu Reset()local dt=aY.Controllers.SwordController.playSwordEffect b1=dt b2=function(du,dv,dw,dx
 )if bh.Enabled and cu==ds and(not dx or dx.playAnimation~=false)then if b0.Enabled then if F()-cl<0.4 and aY.Controllers.SwordController.lastSwing==cm then return end cm=aY.Controllers.SwordController
 .lastSwing return dt(du,dv,dw,dx)else local dy=aY.Storage.Hand.Tool and aY.Storage.Hand.Tool.Name or nil local dz,dA=SwingDelay(dv,dy)if(dA==0 and F()-cl>=0.4 and F()-cn>=0.4)or F()-ck>=a.max(cs,dA)
 then ck,cs=F(),dz return dt(du,dv,dw,dx)end end else return dt(du,dv,dw,dx)end end aY.Controllers.SwordController.playSwordEffect=b2 local du=aL.new()bh:Clean(function()du:Destroy()end)bh:Clean(a6.
@@ -5045,12 +5045,12 @@ dt.Connected then dt:Disconnect()end end b.clear(b8)b.clear(ca.Times)b.clear(ca.
 Attacking=false cl=0 for ds,dt in b5 do dt.Adornee=nil dt.Size=k.zero b7[dt]=nil end for ds,dt in b6 do dt.Parent=nil b7[dt]=false end if dq and dp and dp.Parent then M.TweenService:Create(dp,t.new(bZ
 .Enabled and 0.001 or 0.3,q.EasingStyle.Exponential),{C0=dq}):Play()end if M.UserInputService.TouchEnabled then B(function()bc.PlayerGui.MobileUI['2'].Visible=true end)end end end,Tooltip=
 'Attack players around you\nwithout aiming at them.'}bb:Clean(function()for dr,ds in b5 do ds:Destroy()end for dr,ds in b6 do ds:Destroy()end for dr,ds in b8 do ds:Disconnect()end end)bi=bh:
-CreateTargets{Players=true,NPCs=true}bk=bh:CreateSlider{Name='Swing range',Min=1,Max=60,Default=60,Tooltip='How far each swing searches for a target; the range preset moves it together with Attack range',Suffix=function(dr)return dr==1 and'stud'or'studs'end}bl=bh:CreateSlider{Name='Attack range',Min=1,
-Max=60,Default=60,Decimal=10,Suffix=function(dr)return dr==1 and'stud'or'studs'end,Tooltip=
+CreateTargets{Players=true,NPCs=true}bk=bh:CreateSlider{Name='Swing range',Min=1,Max=40,Default=40,Tooltip='How far each swing searches for a target; the range preset moves it together with Attack range',Suffix=function(dr)return dr==1 and'stud'or'studs'end}bl=bh:CreateSlider{Name='Attack range',Min=1,
+Max=45,Default=45,Decimal=10,Suffix=function(dr)return dr==1 and'stud'or'studs'end,Tooltip=
 [[Maximum distance to attack a target, including targets above or below you
 Measured where the server sees both of you, so a target running at you has less reach than one running away]]}bh:
 CreateButton{Name='Sync to legit ranges',Function=function()local dr=aY.Storage.Tools.Sword local ds=dr and dr.tool and aY.Instances.Items[dr.tool.Name]local dt=ds and ds.sword and ds.sword.
-attackRange or aY.Storage.SwordDistance bk:SetValue(dt)bl:SetValue(dt)end,Tooltip=[[Drops every range down to what the sword in your toolset actually reaches]]}local rkSync=false local rkPreset=bh:CreateDropdown{Name='Range preset',List={'Legit','Semi','Blatant','Insane','Custom'},Default='Custom',Function=function(rk)if rkSync then return end rkSync=true if rk~='Custom'then local rkR=({Legit=4,Semi=10,Blatant=22,Insane=35})[rk]or 35 bk:SetValue(rkR)bl:SetValue(rkR)end rkSync=false end,Tooltip=[[Legit 4 | Semi 10 | Blatant 22 | Insane 35 | Custom up to 60
+attackRange or aY.Storage.SwordDistance bk:SetValue(dt)bl:SetValue(dt)end,Tooltip=[[Drops every range down to what the sword in your toolset actually reaches]]}local rkSync=false local rkPreset=bh:CreateDropdown{Name='Range preset',List={'Legit','Semi','Blatant','Insane','Custom'},Default='Custom',Function=function(rk)if rkSync then return end rkSync=true if rk~='Custom'then local rkR=({Legit=4,Semi=10,Blatant=22,Insane=35})[rk]or 35 bk:SetValue(rkR)bl:SetValue(rkR)end rkSync=false end,Tooltip=[[Legit 4 | Semi 10 | Blatant 22 | Insane 35 | Custom: swing up to 40, attack up to 45
 Moves Swing range and Attack range together]]}bh.ExtraText=function()return`{rkPreset.Value} {bl.Value}`end local rkHudObj,rkHudConn,rkHudSwings,rkHudAttacks,rkHudStart,rkHudTick,rkHudLastSwing,rkHudLastAttack=nil,nil,0,0,0,0,0,0 bh:CreateToggle{Name='Debug HUD',Function=function(rkOn)if rkOn then if not rkHudObj then rkHudObj=p.new'TextLabel' rkHudObj.Name=M.HttpService:GenerateGUID(false) rkHudObj.AnchorPoint=k.new(0,0) rkHudObj.Position=o.fromOffset(10,10) rkHudObj.Size=o.fromOffset(330,48) rkHudObj.BackgroundColor3=m.fromRGB(0,0,0) rkHudObj.BackgroundTransparency=0.35 rkHudObj.TextColor3=m.fromRGB(255,255,255) rkHudObj.TextSize=13 rkHudObj.TextXAlignment=q.TextXAlignment.Left rkHudObj.Font=q.Font.Code rkHudObj.Text='Killaura HUD' rkHudObj.Parent=bb.Ui.Gui end rkHudObj.Visible=true rkHudSwings,rkHudAttacks,rkHudStart,rkHudTick,rkHudLastSwing,rkHudLastAttack=0,0,e.clock(),0,aY.Controllers.SwordController.lastSwing or 0,aY.Controllers.SwordController.lastAttack or 0 if not rkHudConn then rkHudConn=M.RunService.Heartbeat:Connect(function()local rkS=aY.Controllers.SwordController.lastSwing if rkS~=rkHudLastSwing then rkHudLastSwing=rkS rkHudSwings+=1 end local rkA=aY.Controllers.SwordController.lastAttack if rkA~=rkHudLastAttack then rkHudLastAttack=rkA rkHudAttacks+=1 end local rkNow=e.clock()if rkNow-rkHudTick>=0.25 and rkHudObj then rkHudTick=rkNow local rkEl=a.max(rkNow-rkHudStart,0.001) rkHudObj.Text=`Killaura  preset {rkPreset.Value}  attack {bl.Value}  swing {bk.Value}\nswings {rkHudSwings} ({a.floor(rkHudSwings/rkEl*10+0.5)/10}/s)  attacks {rkHudAttacks} ({a.floor(rkHudAttacks/rkEl*10+0.5)/10}/s)\nhit/miss: server side  hook: {y(aY.Controllers.SwordController.sendServerRequest)=='function'and'on'or'off'}` end end)end else if rkHudObj then rkHudObj.Visible=false end if rkHudConn then rkHudConn:Disconnect() rkHudConn=nil end end end,Tooltip='Shows Killaura range, swing rate and attack rate on screen'} bm=bh:CreateSlider{Name='Max angle',Min=
 1,Max=360,Default=360}bn=bh:CreateTwoSlider{Name='Air hit chance',Min=0,Max=100,DefaultMin=100,DefaultMax=100,Tooltip=
 [[Chance to land a hit while the target is off the ground, rolled fresh between the two values on every swing]]}bo=bh:CreateTwoSlider{Name='Swing time',Min=0.11,Max=2,DefaultMin=0.11,DefaultMax=0.11,
@@ -9751,6 +9751,276 @@ if PlaceId ~= 6872265039 then
 								warn("[repvape] games/bedwars/main/options/World/FastPlace - paid failed to load: " .. v603(v4978))
 							end
 						end
+							local function afBuild()
+								(function()
+									local Rep = shared.RepModules["ui/dropdown/init.luau"].Rep
+									local Data = shared.RepModules["games/bedwars/main/init.luau"]
+									local Services = shared.RepModules["core/Services.luau"]
+									local LocalPlayer = Services.Players.LocalPlayer
+									local Entity = shared.RepModules["core/entity/init.luau"]
+									local Blatant = Rep.Categories.Blatant
+									local AntiFlag = nil
+									local PauseTime, SlowTime, SlowFactor, Detect, MaxFlags, Alert, IgnoreLegit = nil, nil, nil, nil, nil, nil, nil
+									local slowed = {}
+									local paused = {}
+									local flags = {}
+									local enabledAt = {}
+									local ignoreUntil = 0
+									local lastPos, lastRoot, lastVel, lastTime = nil, nil, nil, 0
+									local function restoreSlow(Module, Rec)
+										if not Module or Module.Removed then
+											return
+										end
+										local Option = Module.Options and Module.Options.Speed
+										if Option and type(Option.SetValue) == "function" then
+											pcall(function()
+												Option:SetValue(Rec.Value)
+											end)
+										end
+									end
+									local function resumePaused()
+										for Module, Rec in paused do
+											if Module and not Module.Removed and not Module.Enabled then
+												pcall(function()
+													Module:Toggle(true)
+												end)
+											end
+										end
+										table.clear(paused)
+									end
+									local function notify(Message)
+										if Alert and Alert.Enabled then
+											pcall(function()
+												Rep:CreateNotification("AntiFlag", Message, 5, "warning")
+											end)
+										end
+									end
+									local function pickCulprit()
+										local Culprit, Best = nil, -1
+										for _, Name in { "Speed", "Fly", "LongJump" } do
+											local Module = Rep.Modules[Name]
+											if Module and Module.Enabled and not Module.Removed then
+												local At = enabledAt[Module] or 0
+												if At > Best then
+													Culprit, Best = Module, At
+												end
+											end
+										end
+										return Culprit
+									end
+									local function flag(Culprit, Now)
+										local List = flags[Culprit]
+										if not List then
+											List = {}
+											flags[Culprit] = List
+										end
+										for Index = #List, 1, -1 do
+											if Now - List[Index] > 60 then
+												table.remove(List, Index)
+											end
+										end
+										table.insert(List, Now)
+										if not paused[Culprit] and Culprit.Enabled then
+											local Option = Culprit.Options and Culprit.Options.Speed
+											if Option and type(Option.Value) == "number" and SlowFactor.Value < 100 and SlowTime.Value > 0 then
+												local Original = slowed[Culprit] and slowed[Culprit].Value or Option.Value
+												slowed[Culprit] = { Value = Original, Expire = Now + SlowTime.Value }
+												local Scaled = math.max(1, Original * (SlowFactor.Value / 100))
+												pcall(function()
+													Option:SetValue(Scaled)
+												end)
+											end
+											paused[Culprit] = { Until = Now + PauseTime.Value }
+											pcall(function()
+												Culprit:Toggle(false)
+											end)
+											notify(string.format("%s paused for %.1fs after a pull-back", Culprit.Name, PauseTime.Value))
+										end
+										local Limit = math.max(1, math.floor(MaxFlags.Value + 0.5))
+										if #List >= Limit then
+											paused[Culprit] = nil
+											if Culprit.Enabled then
+												pcall(function()
+													Culprit:Toggle(false)
+												end)
+											end
+											notify(string.format("%s turned off after %d pull-backs in a minute", Culprit.Name, Limit))
+											table.clear(List)
+										end
+									end
+									local function step()
+										local Now = os.clock()
+										for Module, Rec in slowed do
+											if Rec.Expire <= Now then
+												slowed[Module] = nil
+												restoreSlow(Module, Rec)
+											end
+										end
+										for Module, Rec in paused do
+											if Module and Module.Enabled then
+												paused[Module] = nil
+											elseif Rec.Until <= Now then
+												paused[Module] = nil
+												if Module and not Module.Removed and not Module.Enabled then
+													pcall(function()
+														Module:Toggle(true)
+													end)
+												end
+											end
+										end
+										for _, Name in { "Speed", "Fly", "LongJump" } do
+											local Module = Rep.Modules[Name]
+											if Module then
+												if Module.Enabled and not Module.Removed then
+													enabledAt[Module] = enabledAt[Module] or Now
+												else
+													enabledAt[Module] = nil
+												end
+											end
+										end
+										if not AntiFlag.Enabled or Data.Storage.MatchState ~= 1 or not Entity.Alive then
+											lastPos = nil
+											return
+										end
+										local Root = Entity.RootPart
+										if not Root or not Root.Parent then
+											lastPos = nil
+											return
+										end
+										local Pos = Root.Position
+										local Vel = Root.AssemblyLinearVelocity
+										if not lastPos or lastRoot ~= Root then
+											lastPos, lastRoot, lastVel, lastTime = Pos, Root, Vel, Now
+											return
+										end
+										local Delta = Pos - lastPos
+										local Dt = Now - lastTime
+										local Mag = Delta.Magnitude
+										local PrevVel = lastVel
+										lastPos, lastRoot, lastVel, lastTime = Pos, Root, Vel, Now
+										if Now < ignoreUntil or Dt <= 0 or Dt > 0.35 then
+											return
+										end
+										local Humanoid = Entity.Humanoid
+										if Humanoid and Humanoid.Health <= 0 then
+											return
+										end
+										if Mag <= Detect.Value then
+											return
+										end
+										local Opposite = PrevVel ~= nil and Delta:Dot(PrevVel) < 0
+										if not Opposite and Mag < Detect.Value * 2.2 then
+											return
+										end
+										local Culprit = pickCulprit()
+										if Culprit then
+											flag(Culprit, Now)
+										end
+									end
+									AntiFlag = Blatant:CreateModule({
+										Name = "AntiFlag",
+										Function = function(Enabled)
+											if not Enabled then
+												for Module, Rec in slowed do
+													restoreSlow(Module, Rec)
+												end
+												table.clear(slowed)
+												resumePaused()
+												table.clear(flags)
+												table.clear(enabledAt)
+												lastPos, lastRoot, lastVel, lastTime = nil, nil, nil, 0
+												return
+											end
+											table.clear(slowed)
+											table.clear(paused)
+											table.clear(flags)
+											lastPos, lastRoot, lastVel, lastTime = nil, nil, nil, 0
+											ignoreUntil = os.clock() + 0.5
+											AntiFlag:Clean(LocalPlayer.CharacterAdded:Connect(function()
+												ignoreUntil = os.clock() + 2.5
+												lastPos = nil
+											end))
+											AntiFlag:Clean(workspace.DescendantAdded:Connect(function(Instance)
+												if not Instance:IsA("BasePart") then
+													return
+												end
+												local Name = string.lower(Instance.Name)
+												if string.find(Name, "pearl", 1, true) or string.find(Name, "ender", 1, true) or string.find(Name, "teleport", 1, true) then
+													if IgnoreLegit.Enabled then
+														ignoreUntil = os.clock() + 1.5
+													end
+												end
+											end))
+											AntiFlag:Clean(Services.RunService.Heartbeat:Connect(function()
+												if AntiFlag.Enabled then
+													pcall(step)
+												end
+											end))
+										end,
+										Tooltip = "Detects when the anticheat pulls you back\nSlows down the module that caused it\nand pauses it briefly\nTurns the module off after 3 pull-backs in a minute\nLegit teleports (respawn, your own ender pearls) are ignored",
+									})
+									PauseTime = AntiFlag:CreateSlider({
+										Name = "Pause time",
+										Min = 0.1,
+										Max = 2,
+										Default = 0.5,
+										Decimal = 10,
+										Suffix = "s",
+										Tooltip = "How long the module stays paused after a pull-back",
+									})
+									SlowTime = AntiFlag:CreateSlider({
+										Name = "Slow time",
+										Min = 0,
+										Max = 5,
+										Default = 2,
+										Decimal = 10,
+										Suffix = "s",
+										Tooltip = "How long the Speed slider of the module stays lowered",
+									})
+									SlowFactor = AntiFlag:CreateSlider({
+										Name = "Slow factor",
+										Min = 10,
+										Max = 100,
+										Default = 50,
+										Decimal = 1,
+										Suffix = "%",
+										Tooltip = "Speed slider value while slowed; 100 turns slowing off",
+									})
+									Detect = AntiFlag:CreateSlider({
+										Name = "Detect distance",
+										Min = 6,
+										Max = 40,
+										Default = 14,
+										Decimal = 10,
+										Suffix = function(Value)
+											return Value == 1 and "stud" or "studs"
+										end,
+										Tooltip = "How far you must snap in one frame to count as a pull-back",
+									})
+									MaxFlags = AntiFlag:CreateSlider({
+										Name = "Pull-backs to disable",
+										Min = 1,
+										Max = 10,
+										Default = 3,
+										Decimal = 1,
+										Tooltip = "Number of pull-backs in one minute before the module turns off",
+									})
+									Alert = AntiFlag:CreateToggle({
+										Name = "Notifications",
+										Default = true,
+										Tooltip = "Show a notification on every pull-back",
+									})
+									IgnoreLegit = AntiFlag:CreateToggle({
+										Name = "Ignore legit teleports",
+										Default = true,
+										Tooltip = "Ignore respawns and your own ender pearls",
+									})
+								end)()
+							end
+							local afOk, afErr = v602(afBuild)
+							if not afOk then
+								warn("[repvape] games/bedwars/main/options/Blatant/AntiFlag - paid failed to load: " .. v603(afErr))
+							end
 						if not v606 then
 							return
 						end

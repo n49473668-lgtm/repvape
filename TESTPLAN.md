@@ -20,7 +20,7 @@ State: only syntax was checked on this machine (`luau-compile --null` on `init.l
 
 ## Range engine
 
-1. Killaura: `Range preset` defaults to `Insane`; expect `Swing range` = 35 and `Attack range` = 35. Pick `Legit` -> both 4. Pick `Custom` -> sliders stay where they are and can be dragged to 60. Killaura row shows `Insane 35`.
+1. Killaura: `Range preset` defaults to `Insane`; expect `Swing range` = 35 and `Attack range` = 35. Pick `Legit` -> both 4. Pick `Custom` -> sliders stay where they are; `Swing range` drags up to 40 and `Attack range` drags up to 45. Killaura row shows `Insane 35`.
 2. Reach: `Range preset` defaults to `Insane`; `Attack Range` = 35. `Sync to legit range` -> preset `Custom`, Attack 12.4, Break 18, Place 24.
 3. Hit at Insane (35) in a real match must be measured in game; not verified here.
 
@@ -48,3 +48,12 @@ UI tokens/themes/motion, control states, layout snapping, module error isolation
 1. Type `ka` in search: Killaura should rank above modules that only contain the letters apart.
 2. Type `render`: modules in the Render category should match by category.
 3. Type `zzzz`: one `No module matches` row should show, and clear when the box is emptied.
+
+## AntiFlag (Blatant)
+
+1. Enable `AntiFlag`; turn on `Speed` (or `Fly`/`LongJump`). Expect a new row in the Blatant window with options `Pause time`, `Slow time`, `Slow factor`, `Detect distance`, `Pull-backs to disable`, `Notifications`, `Ignore legit teleports`.
+2. Move normally: no notification, no pause.
+3. Trigger a pull-back (let the anticheat snap you back): expect a notification `Speed paused for ... after a pull-back`, the module briefly turns off, its `Speed` slider halves for `Slow time`, then comes back.
+4. Do 3 pull-backs within a minute: expect notification `Speed turned off after 3 pull-backs in a minute` and the module stays off.
+5. Respawn and throw an ender pearl: no flag, no pause.
+6. Turn `AntiFlag` off while a module is paused: the paused module comes back on and its `Speed` slider returns to the old value.
