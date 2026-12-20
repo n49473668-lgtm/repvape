@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 (repvape branding + visual customisation)
+
+- Text GUI watermark: the Vape v4 logo images are hidden and replaced with a text brand (`repvape`) that follows the custom font and keeps the shadow clone.
+- Main window header: the mini Vape v4 logo is replaced with a text brand (`repvape`).
+- Floating open button: the Vape icon is replaced with a text initial of the brand (`R`).
+- Settings: new `Brand text` text box (default `repvape`) renames the header and watermark text, and `Brand color` colour picker tints all brand labels.
+
 ## 0.4.1 (search)
 
 - Module search now scores matches instead of one plain substring: exact prefix (3), substring (2), category name substring (1.5), then ordered-letter fuzzy match scored by gap count. Results are sorted by score, then name.
