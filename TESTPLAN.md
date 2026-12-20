@@ -34,3 +34,11 @@ UI tokens/themes/motion, control states, layout snapping, module error isolation
 2. Inject without `gethui` but with `protectgui`: game scripts scanning `PlayerGui:GetChildren()` for ScreenGui should fail to list the GUI.
 3. Inject in a bare executor: GUI still opens under PlayerGui and all controls work.
 4. Confirm the GUI still receives mouse and keyboard input after moving to the hidden container.
+
+## 0.4.0 checks
+
+1. Settings -> `GUI route`: cycle Auto / gethui / protectgui / PlayerGui; clicks and the GUI must survive each change.
+2. Settings -> `Reduced motion`: toggle on and confirm windows open and controls switch with no tween.
+3. Drag a window near a screen edge (within 12 px) and confirm it snaps to the edge; drag free and confirm it lands on 8 px steps; hold Shift for 3 px steps.
+4. Killaura -> `Debug HUD`: confirm the label shows preset, attack, swing, counters and rates, and clears on toggle off.
+5. Force a module to error (bad state) and confirm the module row shows `ERROR` and the notification appears.

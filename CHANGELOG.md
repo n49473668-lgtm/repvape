@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 (route fallback, motion, snapping, HUD, isolation)
+
+- GUI route: `GuiRoute` tries `gethui` -> `protectgui` -> `PlayerGui`; `Auto` also re-homes to `protectgui` 0.5 s after inject if the hidden GUI is gone or has zero width. New Settings dropdown `GUI route` (Auto / gethui / protectgui / PlayerGui) re-parents the main GUI and touch GUI at any time.
+- `Reduced motion` toggle in Settings: when on, `Context:Tween` applies the end properties at once instead of animating.
+- Window drag: grid magnet of 8 px plus snapping to the left, top, right and bottom screen edges within 12 px; hold Shift for the fine 3 px grid as before.
+- Killaura `Debug HUD` toggle: shows a small label with preset, attack range, swing range, swing count and rate, attack count and rate, and hook state.
+- Module isolation: every module toggle already ran in `xpcall`; a failed toggle now sets `Error` on the module entry and shows `ERROR` next to its name until the next successful toggle.
+
 ## 0.3.4 (loader file)
 
 - Added `loader.lua` at the repo root with the one-line `loadstring` loader and the `shared.repdev` variant.
