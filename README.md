@@ -26,6 +26,6 @@ Dev mode: set `shared.repdev = true` to use the `repdev` folder instead of `repv
 
 ## State of the overhaul
 
-Done: loader writes, `al.Put` write/verify/restore, sync schema v3 migration, Killaura and Reach range presets (Legit 4, Semi 10, Blatant 22, Insane 35, Custom up to 60, default Insane), 60-stud slider ceilings, range readout on the module row.
+Done: loader writes, `al.Put` write/verify/restore, sync schema v3 migration, Killaura and Reach range presets (Legit 4, Semi 10, Blatant 22, Insane 35, Custom up to 60, default Custom at 60 studs for Killaura), Killaura multi-target cap 8, Midnight and Crimson themes, `Run self test` button, `GUI route` setting with gethui -> protectgui -> PlayerGui fallback, `Reduced motion` toggle, window drag grid and edge snapping, Killaura `Debug HUD`, module `ERROR` state on failed toggle, scored module search, `loader.lua`.
 
-Not done yet: UI token layer, themes, motion, control states, window/dock work, per-module `pcall` isolation, self-test button, the remaining modules. See `TESTPLAN.md` and `CHANGELOG.md`.
+Not done yet: more control state polish, module-by-module logic passes, connection counts. See `TESTPLAN.md` and `CHANGELOG.md`.

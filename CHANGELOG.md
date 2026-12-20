@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 (search)
+
+- Module search now scores matches instead of one plain substring: exact prefix (3), substring (2), category name substring (1.5), then ordered-letter fuzzy match scored by gap count. Results are sorted by score, then name.
+- Search with no hits shows one `No module matches "..."` row instead of an empty list.
+
 ## 0.4.0 (route fallback, motion, snapping, HUD, isolation)
 
 - GUI route: `GuiRoute` tries `gethui` -> `protectgui` -> `PlayerGui`; `Auto` also re-homes to `protectgui` 0.5 s after inject if the hidden GUI is gone or has zero width. New Settings dropdown `GUI route` (Auto / gethui / protectgui / PlayerGui) re-parents the main GUI and touch GUI at any time.

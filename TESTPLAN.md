@@ -42,3 +42,9 @@ UI tokens/themes/motion, control states, layout snapping, module error isolation
 3. Drag a window near a screen edge (within 12 px) and confirm it snaps to the edge; drag free and confirm it lands on 8 px steps; hold Shift for 3 px steps.
 4. Killaura -> `Debug HUD`: confirm the label shows preset, attack, swing, counters and rates, and clears on toggle off.
 5. Force a module to error (bad state) and confirm the module row shows `ERROR` and the notification appears.
+
+## 0.4.1 search
+
+1. Type `ka` in search: Killaura should rank above modules that only contain the letters apart.
+2. Type `render`: modules in the Render category should match by category.
+3. Type `zzzz`: one `No module matches` row should show, and clear when the box is emptied.
