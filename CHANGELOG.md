@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.6 (two-stage obfuscator)
+
+- `tools/obfuscate.py` rewritten to two nested stages: stage 0 (shipped file) decodes stage 1 and runs it; stage 1 decodes the real source and runs it. Each stage has its own random 32 byte RC4 key, key split into two random byte tables plus an offset, per-byte post cipher `((b XOR mask(i)) + i) mod 256` with random mask coefficients, shuffled custom base64 alphabet, chunk split (2.4-3.6 KB) with shuffled order table and random dummy chunks, random local identifiers, opaque no-op junk blocks.
+- Stage 1 checks decoded length and rolling hash before loading; a modified payload fails with `integrity`.
+- Output: `dist/repvape/games/bedwars.luau` 1,505,391 bytes; no plain strings such as `AntiFlag`, `Killaura`, `GameId` remain in the dist files.
+- Checks: sample runs and prints right result for seeds 1-5; selftest for bedwars decodes 1,557,483 bytes with hash 1556799048 (same as source); `tests/check_obfuscator.sh` passes; all dist files compile.
+- Limit: client code must decode before it runs; `loadstring` hooks or memory dumps can still recover the source. Not a VM obfuscator.
+
+
 ## 0.4.5 (offline obfuscator + obfuscated dist build)
 
 - `tools/obfuscate.py`: offline Luau obfuscator. Layers: LZ77-style compression (window 4096, match 3..18), RC4 stream encryption with a fresh random 32 byte key per build, custom shuffled base64 alphabet, payload split into 3 KB chunks, generated wrapper with random local names. `--selftest` writes a decoder-only script that prints the decoded byte count and hash. `--seed N` gives a repeatable build.
