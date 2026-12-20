@@ -65,3 +65,4 @@ UI tokens/themes/motion, control states, layout snapping, module error isolation
 - `luau-compile --null` on `repvape/init.lua`, `repvape/main.lua`, `repvape/games/bedwars.luau`, `loader.lua`.
 - `luau tests/offline_antiflag.luau`: 12 AntiFlag cases with stub services.
 - `python3 tests/feature_checks.py`: 42 static checks across loader, Killaura limits, AntiFlag wiring, branding, settings, themes, self test, ERROR state and search.
+- `sh tests/check_obfuscator.sh` (with `LUAU` and `LUAU_COMPILE` pointing at `luau` and `luau-compile`): checks the obfuscator and the `dist/repvape/` build.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.5 (offline obfuscator + obfuscated dist build)
+
+- `tools/obfuscate.py`: offline Luau obfuscator. Layers: LZ77-style compression (window 4096, match 3..18), RC4 stream encryption with a fresh random 32 byte key per build, custom shuffled base64 alphabet, payload split into 3 KB chunks, generated wrapper with random local names. `--selftest` writes a decoder-only script that prints the decoded byte count and hash. `--seed N` gives a repeatable build.
+- `dist/repvape/`: obfuscated build of `games/bedwars.luau`, `init.lua` and `main.lua`, plus `dist/loader.lua`. Source sizes: bedwars 1,557,483 -> 987,225 bytes.
+- `tests/check_obfuscator.sh`: obfuscates a sample, runs it in plain Luau, checks output and compiles the dist files.
+- Limit: any client script must decode before it runs, so a memory dump or a `loadstring` hook can still recover the code. This is not a VM obfuscator.
+
+
 ## 0.4.4 (AntiFlag ownership + offline tests + lag trim)
 
 - AntiFlag: wraps the `Toggle` method of `Speed`, `Fly` and `LongJump` once each. A toggle that does not come from AntiFlag clears that module's pause record, so the pause timer only resumes a module that AntiFlag itself paused. Turning a paused module on and off by hand no longer lets the timer turn it back on.
